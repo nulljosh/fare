@@ -2,7 +2,7 @@
 set -e
 app=$1
 mkdir -p shots
-pick() { xcrun simctl list devices available | grep -m1 -oE "$1[^(]*\([0-9A-F-]{36}\)" | grep -oE '[0-9A-F-]{36}'; }
+pick() { xcrun simctl list devices available | grep -m1 "^ *$1" | grep -oE '[0-9A-F-]{36}'; }
 for kind in iPhone iPad; do
   id=$(pick "$kind")
   xcrun simctl boot "$id"
