@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" font-family="-apple-system, system-ui, sans-serif" font-size="14" text-anchor="middle">
+  <rect width="720" height="260" rx="8" fill="#fff"/>
+  <g fill="none" stroke="#005daa" stroke-width="2">
+    <rect x="24" y="30" width="180" height="50" rx="8"/><rect x="24" y="105" width="180" height="50" rx="8"/><rect x="24" y="180" width="180" height="50" rx="8"/>
+    <rect x="290" y="30" width="180" height="50" rx="8"/><rect x="290" y="142" width="180" height="50" rx="8"/>
+    <path d="M204 55H290M204 130L290 62M204 205L290 172M470 55L540 112M470 167L540 130"/>
+  </g>
+  <rect x="540" y="96" width="156" height="50" rx="8" fill="#005daa"/>
+  <rect x="290" y="208" width="180" height="34" rx="8" fill="#fcf042"/>
+  <g fill="#1d1d1f">
+    <text x="114" y="60">Mac app</text><text x="114" y="135">fare CLI, TUI, web</text><text x="114" y="210">iPhone, Android, Linux</text>
+    <text x="380" y="60">your Safari</text><text x="380" y="172">built-in web view</text><text x="380" y="230">shared/ readers</text>
+  </g>
+  <text x="618" y="126" fill="#fff">compasscard.ca</text>
+</svg>
