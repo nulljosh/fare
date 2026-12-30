@@ -77,7 +77,7 @@ def read():
         if balance:
             save(balance)
             return balance, time.time(), ""
-        hint = "Sign in at compasscard.ca in Safari to refresh."
+        hint = "To refresh, leave compasscard.ca open and signed in, in Safari."
     else:
         hint = "Open the Fare app to refresh."
     seen = cached()

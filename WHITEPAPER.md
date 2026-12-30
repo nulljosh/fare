@@ -12,7 +12,7 @@ It shows that number first. Below it are the things the site can do: add value, 
 
 There is no public API. Fare reads the same page you would.
 
-- On a Mac, the app and the `fare` command ask your signed-in Safari to fetch the card page. No password passes through Fare.
+- On a Mac, the app and the `fare` command ask your signed-in Safari to fetch the card page, using a Compass tab you already have open. Reading never opens a window. No password passes through Fare.
 - On iPhone and iPad, the app has its own web view. You sign in once and it keeps the session for as long as the site allows.
 - On Android and Linux, the site runs inside the app with the balance shown on top.
 

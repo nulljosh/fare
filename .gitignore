@@ -1,4 +1,6 @@
 *.xcodeproj
+dist/
+.wrangler/
 __pycache__/
 android/.gradle/
 android/.kotlin/

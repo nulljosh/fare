@@ -9,15 +9,15 @@ Your Compass Card balance at a glance, with the button that tops it up. Unoffici
 ## Features
 - Shows your stored value big, with AutoLoad, pass and last tap.
 - Add value, load a pass, AutoLoad, card usage and the rest of compasscard.ca are one click away. You confirm every payment on their site.
-- On a Mac it never sees your password. It reads through the Safari you are already signed in to.
+- On a Mac it never sees your password. It reads through the Safari you are already signed in to, and only opens a window when you click.
 
 ## Where it runs
 | Where | How it gets your balance |
 |---|---|
-| Mac | Your Safari session. Safari needs Settings, Developer, "Allow JavaScript from Apple Events" |
+| Mac | A compasscard.ca tab in your signed-in Safari. Safari needs Settings, Developer, "Allow JavaScript from Apple Events" |
 | iPhone, iPad | Sign in once inside the app |
 | Android, Linux | The site inside the app, with the balance on top |
-| `fare`, `fare tui`, `fare web`, `fare add` | Safari on a Mac. Elsewhere, the last balance the Linux app saw |
+| `fare`, `fare tui`, `fare web`, `fare add` | The same Safari tab on a Mac. Elsewhere, the last balance the Linux app saw |
 
 If the site asks you to tick "I am human", tick it. Fare does not try to get around that check, which is also why
 there is no Joshua Tree version yet: its browser cannot pass it.

@@ -1,3 +1,4 @@
+import inspect
 import tempfile
 import time
 from pathlib import Path
@@ -17,4 +18,5 @@ fare.save("12.40")
 assert fare.cached()[0] == "12.40"
 fare.CACHE.write_text('{"balance": "<b>", "at": 1}')
 assert fare.cached() is None
+assert "make new" not in inspect.getsource(fare.from_safari)  # reading must never open Safari
 print("fare.py ok")

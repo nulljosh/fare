@@ -60,9 +60,9 @@ struct ContentView: View {
         .frame(minWidth: 360, minHeight: 480)
         #endif
         #if os(macOS)
-        // Coming back from Safari after paying: show the new balance.
+        // Coming back from Safari (signed in, or paid): show what it says now. Reading never opens anything.
         .onChange(of: phase) { old, new in
-            if old != .active, new == .active, case .ready = site.state { Task { await site.refresh() } }
+            if old != .active, new == .active { Task { await site.refresh() } }
         }
         #endif
     }
@@ -94,7 +94,7 @@ struct ContentView: View {
                 Text("This is the last balance Fare saw.").font(.footnote).foregroundStyle(.secondary)
             }
             #if os(macOS)
-            Button("Sign in with Safari", systemImage: "safari") { open(nil) }
+            Button("Open Compass in Safari", systemImage: "safari") { open(nil) }
             #else
             Button("Sign in to Compass", systemImage: "person.badge.key") { open(nil) }
             #endif
