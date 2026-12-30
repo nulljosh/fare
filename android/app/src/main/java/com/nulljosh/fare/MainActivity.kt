@@ -32,7 +32,11 @@ class MainActivity : Activity() {
             fontFeatureSettings = "tnum"
             setTextColor(Color.WHITE)
             setPadding(0, 48, 0, 48)
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(0xff005daa.toInt(), 0xff005daa.toInt()))
+        }
+        // One blue card: the balance, then the button. It turns orange when the balance is low.
+        val head = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(0xff005daa.toInt())
         }
 
         fun show(value: String) {
@@ -42,8 +46,7 @@ class MainActivity : Activity() {
                 value.startsWith("-") -> "-$" + value.drop(1)
                 else -> "$$value"
             }
-            val start = if (amount != null && amount < 5) 0xffb85400.toInt() else 0xff005daa.toInt()
-            banner.background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(start, start))
+            head.setBackgroundColor(if (amount != null && amount < 5) 0xffb85400.toInt() else 0xff005daa.toInt())
             if (amount != null && amount < 5) banner.append(" · under $5")
         }
         show(prefs.getString("balance", "")!!)
@@ -75,22 +78,26 @@ class MainActivity : Activity() {
             web.loadUrl(HOME)
         }
 
+        val dp = resources.displayMetrics.density
+        head.addView(banner, LinearLayout.LayoutParams(MATCH_PARENT, -2))
+        head.addView(Button(this).apply {
+            text = "Add value"
+            isAllCaps = false
+            textSize = 17f
+            setTextColor(0xff005daa.toInt())
+            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 8 * dp }
+            minHeight = (48 * dp).toInt()
+            typeface = Typeface.DEFAULT_BOLD
+            setOnClickListener { web.evaluateJavascript("document.querySelector('[id$=btnAddValue]')?.click()", null) }
+        }, LinearLayout.LayoutParams(MATCH_PARENT, -2).apply { setMargins((16 * dp).toInt(), 0, (16 * dp).toInt(), (16 * dp).toInt()) })
+
         setContentView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Color.WHITE)
             fitsSystemWindows = true
-            addView(banner, LinearLayout.LayoutParams(MATCH_PARENT, -2))
+            addView(head, LinearLayout.LayoutParams(MATCH_PARENT, -2))
             addView(android.view.View(context).apply { setBackgroundColor(0xfffcf042.toInt()) },
-                LinearLayout.LayoutParams(MATCH_PARENT, (6 * resources.displayMetrics.density).toInt()))
-            addView(Button(context).apply {
-                text = "Add value"
-                isAllCaps = false
-                setTextColor(Color.WHITE)
-                background = GradientDrawable().apply { setColor(0xff005daa.toInt()) }
-                minHeight = (48 * resources.displayMetrics.density).toInt()
-                typeface = Typeface.DEFAULT_BOLD
-                setOnClickListener { web.evaluateJavascript("document.querySelector('[id$=btnAddValue]')?.click()", null) }
-            }, LinearLayout.LayoutParams(MATCH_PARENT, -2))
+                LinearLayout.LayoutParams(MATCH_PARENT, (6 * dp).toInt()))
             addView(web, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
         })
     }
