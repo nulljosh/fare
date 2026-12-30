@@ -30,13 +30,15 @@ jobs:
       WEBKIT_DISABLE_DMABUF_RENDERER: "1"
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0 xvfb imagemagick ffmpeg
+      - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0 xvfb imagemagick ffmpeg x11-utils dbus-x11
       - run: xvfb-run -a /usr/bin/python3 linux/fare_gtk.py --self-test
       - name: Screenshot and video
         run: |
           mkdir shots
-          xvfb-run -a -s "-screen 0 520x860x24" bash -c '
-            /usr/bin/python3 linux/fare_gtk.py --fixture & sleep 15
+          xvfb-run -a -s "-screen 0 520x860x24" dbus-run-session -- bash -c '
+            /usr/bin/python3 linux/fare_gtk.py --fixture > shots/app.log 2>&1 & sleep 20
+            xwininfo -root -tree > shots/windows.txt 2>&1 || true
+            jobs >> shots/app.log
             import -window root shots/linux.png
             ffmpeg -loglevel error -f x11grab -video_size 520x860 -i "$DISPLAY" -t 4 -pix_fmt yuv420p shots/linux.mp4
             kill %1'
