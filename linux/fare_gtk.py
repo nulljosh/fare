@@ -26,6 +26,8 @@ def style():
     css.load_from_string(
         "headerbar { background: #005daa; color: white; min-height: 72px; border-bottom: 6px solid #fcf042; }"
         ".balance { font-weight: bold; font-size: 28px; font-feature-settings: 'tnum'; }"
+        "headerbar button { margin-top: 16px; margin-bottom: 16px; }"
+        "headerbar windowcontrols image { color: white; background: transparent; }"
     )
     Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
