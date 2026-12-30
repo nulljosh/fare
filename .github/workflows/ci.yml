@@ -22,6 +22,12 @@ jobs:
     env:
       # CI only: the runner forbids the user namespaces WebKit's sandbox needs.
       WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: "1"
+      # The virtual screen has no GPU: draw in software, or the screenshot comes out black.
+      GDK_BACKEND: x11
+      GSK_RENDERER: cairo
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      WEBKIT_DISABLE_COMPOSITING_MODE: "1"
+      WEBKIT_DISABLE_DMABUF_RENDERER: "1"
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y python3-gi gir1.2-gtk-4.0 gir1.2-webkit-6.0 xvfb imagemagick ffmpeg
@@ -34,7 +40,10 @@ jobs:
             import -window root shots/linux.png
             ffmpeg -loglevel error -f x11grab -video_size 520x860 -i "$DISPLAY" -t 4 -pix_fmt yuv420p shots/linux.mp4
             kill %1'
+      - name: The picture is not blank
+        run: test "$(identify -format %k shots/linux.png)" -gt 20
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: fare-linux
           path: shots
