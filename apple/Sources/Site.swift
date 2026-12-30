@@ -92,6 +92,7 @@ final class Site {
           end try
         end repeat
         set fresh to t is missing value
+        if fresh and mode is "read" then return "signedOut" -- never open Safari just to read
         if fresh then
           set home to missing value
           repeat with w in windows

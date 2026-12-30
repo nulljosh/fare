@@ -60,25 +60,7 @@ def from_safari():
             end repeat
           end try
         end repeat
-        -- No Compass tab yet: open one behind whatever is in front.
-        set home to missing value
-        repeat with w in windows
-          try
-            if home is missing value and (count of tabs of w) > 0 then set home to contents of w
-          end try
-        end repeat
-        if home is missing value then
-          make new document with properties {URL:"https://www.compasscard.ca/ManageCards"}
-          set t to current tab of front window
-        else
-          set t to make new tab at end of tabs of home with properties {URL:"https://www.compasscard.ca/ManageCards"}
-        end if
-        delay 1
-        repeat 30 times
-          if URL of t starts with "https://www.compasscard.ca/" and (do JavaScript "document.readyState" in t) is "complete" then exit repeat
-          delay 0.5
-        end repeat
-        return do JavaScript (item 1 of argv) in t
+        return "" -- no Compass tab: never open one just to read
       end tell
     end run"""
     try:
