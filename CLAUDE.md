@@ -16,6 +16,8 @@ Compass Card balance app. `apple/` (SwiftUI, iOS and Mac), `android/`, `linux/` 
 - Apple: debug builds take `-fixture` (made-up card, the site is never read), `-low`, `-light`, `-dark`.
 - Linux `--fixture`, Android `--ez fixture true`. `.github/workflows/ci.yml` shoots and records all three.
 - README GIFs (`docs/`) are the light, low, dark shots from the `fare-apple` CI artifact, crossfaded with ffmpeg.
+  `mac.gif` is a local debug build opened with `open -g -n Fare.app --args -ApplePersistenceIgnoreState YES -fixture -low -light`
+  and shot with `screencapture -o -l <window>`. Keep that flag order, or no window opens.
 
 ## Website
 `./deploy.sh` publishes `web/` to fare.jaybulb.com (a Cloudflare Worker with static assets, `wrangler.jsonc`).

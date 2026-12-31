@@ -160,6 +160,7 @@ struct CardFace: View {
             if let lastTap { Text("Last tap \(lastTap)") }
         }
         .font(.footnote)
+        .fixedSize(horizontal: false, vertical: true) // at large text sizes wrap, do not cut off
         .accessibilityElement(children: .combine)
     }
 
