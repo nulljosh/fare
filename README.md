@@ -6,6 +6,8 @@
 
 Your Compass Card balance at a glance, with the button that tops it up. Unofficial, not made by TransLink.
 
+<img src="docs/iphone.gif" height="480" alt="Fare on iPhone with a sample card: $12.40, then orange when it drops under $5, then dark mode"> <img src="docs/ipad.gif" height="480" alt="The same sample card on iPad">
+
 ## Features
 - Shows your stored value big, with AutoLoad, pass and last tap.
 - Add value, load a pass, AutoLoad, card usage and the rest of compasscard.ca are one click away. You confirm every payment on their site.

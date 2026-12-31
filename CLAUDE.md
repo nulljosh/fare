@@ -15,6 +15,7 @@ Compass Card balance app. `apple/` (SwiftUI, iOS and Mac), `android/`, `linux/` 
 ## Screenshots
 - Apple: debug builds take `-fixture` (made-up card, the site is never read), `-low`, `-light`, `-dark`.
 - Linux `--fixture`, Android `--ez fixture true`. `.github/workflows/ci.yml` shoots and records all three.
+- README GIFs (`docs/`) are the light, low, dark shots from the `fare-apple` CI artifact, crossfaded with ffmpeg.
 
 ## Website
 `./deploy.sh` publishes `web/` to fare.jaybulb.com (a Cloudflare Worker with static assets, `wrangler.jsonc`).
