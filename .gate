@@ -1,0 +1,3 @@
+# Runs before every push (dotfiles/git/hooks/pre-push). The slow half stays in CI.
+node test.mjs
+python3 test_fare.py
